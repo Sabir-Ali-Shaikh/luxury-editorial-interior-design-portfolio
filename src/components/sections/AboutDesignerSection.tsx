@@ -26,7 +26,7 @@ export function AboutDesignerSection() {
   const headingY = useTransform(smoothProgress, [0, 1], [12, -6]);
 
   return (
-    <section ref={sectionRef} id="about" aria-labelledby="about-title" className="scroll-mt-[6rem] bg-[#f3ebdf] text-[#100e0c]">
+    <section ref={sectionRef} id="about" aria-labelledby="about-title" className="scroll-mt-[6rem] bg-ivory text-charcoal">
       <div className="mx-auto max-w-[var(--container-max)] px-[var(--gutter)] py-14 md:py-16 lg:py-20">
         <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr_1.25fr] lg:items-center lg:gap-8 xl:gap-12">
           <motion.div
@@ -58,11 +58,11 @@ export function AboutDesignerSection() {
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: reducedMotion ? 0 : 0.65, ease: [0.22, 1, 0.36, 1] }}
             >
-              <span className="text-[0.62rem] uppercase tracking-[0.22em] text-[#43372f]">THE CREATIVE MIND</span>
-              <span className="h-px w-14 bg-[#43372f]/50" aria-hidden="true" />
+              <span className="text-[0.62rem] uppercase tracking-[0.22em] text-charcoal">THE CREATIVE MIND</span>
+              <span className="h-px w-14 bg-gold" aria-hidden="true" />
             </motion.div>
 
-            <h2 id="about-title" className="font-heading text-[clamp(3rem,5vw,4.5rem)] leading-[0.9] tracking-[-0.05em] text-[#100e0c]">
+            <h2 id="about-title" className="font-heading text-[clamp(3rem,5vw,4.5rem)] leading-[0.9] tracking-[-0.05em] text-charcoal">
               {[
                 "A personal vision",
                 "of timeless living.",
@@ -88,7 +88,7 @@ export function AboutDesignerSection() {
 
           <div className="lg:pl-2">
             <motion.p
-              className="max-w-[26rem] text-[0.95rem] leading-[1.7] text-[#2f2a27]"
+              className="max-w-[26rem] text-[0.95rem] leading-[1.7] text-charcoal/85"
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.35 }}
@@ -101,7 +101,7 @@ export function AboutDesignerSection() {
               {principles.map((principle, index) => (
                 <motion.li
                   key={principle}
-                  className="flex items-start gap-3 text-[0.8rem] uppercase tracking-[0.12em] text-[#100e0c]"
+                  className="flex items-start gap-3 text-[0.8rem] uppercase tracking-[0.12em] text-charcoal"
                   initial={{ opacity: 0, y: 10 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.4 }}
@@ -111,7 +111,7 @@ export function AboutDesignerSection() {
                     delay: reducedMotion ? 0 : 0.35 + index * 0.1,
                   }}
                 >
-                  <span aria-hidden="true" className="mt-[0.55rem] h-px w-5 bg-[#100e0c]/60" />
+                  <span aria-hidden="true" className="mt-[0.55rem] h-px w-5 bg-charcoal/60" />
                   <span>{principle}</span>
                 </motion.li>
               ))}
@@ -119,7 +119,7 @@ export function AboutDesignerSection() {
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <motion.p
-                className="font-heading text-[2.2rem] italic leading-none text-[#100e0c]/80"
+                className="font-heading text-[2.2rem] italic leading-none text-charcoal/80"
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true, amount: 0.4 }}
@@ -130,7 +130,7 @@ export function AboutDesignerSection() {
 
               <motion.button
                 type="button"
-                className="group inline-flex items-center gap-3 border border-[#100e0c] bg-transparent px-5 py-2.5 text-[0.64rem] uppercase tracking-[0.18em] text-[#100e0c] transition-colors duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#100e0c] hover:text-[#f3ebdf] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#100e0c]"
+                className="group inline-flex items-center gap-3 border border-charcoal bg-transparent px-5 py-2.5 text-[0.64rem] uppercase tracking-[0.18em] text-charcoal transition-colors duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-charcoal hover:text-ivory"
                 initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.4 }}

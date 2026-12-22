@@ -29,7 +29,7 @@ export function TestimonialsSection() {
   };
 
   return (
-    <section id="testimonials" aria-labelledby="testimonials-title" className="scroll-mt-[6rem] bg-[#440d1b] text-[#f3ebdf]">
+    <section id="testimonials" aria-labelledby="testimonials-title" className="scroll-mt-[6rem] bg-charcoal text-ivory">
       <div className="mx-auto max-w-[var(--container-max)] px-[var(--gutter)] py-12 md:py-14 lg:py-16">
         <div className="grid gap-6 lg:grid-cols-[0.9fr_2.1fr_1fr] lg:items-center lg:gap-0 xl:gap-2">
           <motion.div
@@ -39,13 +39,13 @@ export function TestimonialsSection() {
             transition={{ duration: reduceMotion ? 0 : 0.6, ease: [0.22, 1, 0.36, 1] }}
             className="lg:pr-6"
           >
-            <div className="mb-8 text-[0.68rem] font-medium uppercase tracking-[0.22em] text-[#d9c29d]">CLIENT WORDS</div>
+            <div className="mb-8 text-[0.68rem] font-medium uppercase tracking-[0.22em] text-gold">CLIENT WORDS</div>
             <div className="flex items-center gap-4 md:gap-5">
               <button
                 type="button"
                 aria-label="Previous testimonial"
                 onClick={handlePrevious}
-                className="inline-flex h-11 w-11 items-center justify-center border border-[#d9c29d]/35 bg-transparent text-[#d9c29d] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-x-1 hover:border-[#d9c29d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f3ebdf]"
+                className="inline-flex h-11 w-11 items-center justify-center border border-gold/35 bg-transparent text-gold transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-x-1 hover:border-gold"
               >
                 <ArrowLeft size={18} aria-hidden="true" />
               </button>
@@ -53,7 +53,7 @@ export function TestimonialsSection() {
                 type="button"
                 aria-label="Next testimonial"
                 onClick={handleNext}
-                className="inline-flex h-11 w-11 items-center justify-center border border-[#d9c29d]/35 bg-transparent text-[#d9c29d] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:translate-x-1 hover:border-[#d9c29d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f3ebdf]"
+                className="inline-flex h-11 w-11 items-center justify-center border border-gold/35 bg-transparent text-gold transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:translate-x-1 hover:border-gold"
               >
                 <ArrowRight size={18} aria-hidden="true" />
               </button>
@@ -75,7 +75,7 @@ export function TestimonialsSection() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: direction === 1 ? -16 : 16 }}
                 transition={{ duration: reduceMotion ? 0 : 0.75, ease: [0.22, 1, 0.36, 1] }}
-                className="m-0 max-w-[34rem] font-heading text-[clamp(2.1rem,3vw,3.8rem)] leading-[0.98] tracking-[-0.05em] text-[#f3ebdf] italic"
+                className="m-0 max-w-[34rem] font-heading text-[clamp(2.1rem,3vw,3.8rem)] leading-[0.98] tracking-[-0.05em] text-ivory italic"
               >
                 “{activeTestimonial.quote}”
               </motion.blockquote>
@@ -87,7 +87,7 @@ export function TestimonialsSection() {
             whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.35 }}
             transition={{ duration: reduceMotion ? 0 : 0.65, ease: [0.22, 1, 0.36, 1], delay: reduceMotion ? 0 : 0.14 }}
-            className="relative border-t border-[#d9c29d]/35 pt-5 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0"
+            className="relative border-t border-gold/35 pt-5 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0"
           >
             <AnimatePresence mode="wait" custom={direction}>
               <motion.div
@@ -99,11 +99,11 @@ export function TestimonialsSection() {
                 transition={{ duration: reduceMotion ? 0 : 0.55, ease: [0.22, 1, 0.36, 1] }}
                 className="space-y-3"
               >
-                <div className="text-[0.62rem] uppercase tracking-[0.18em] text-[#d9c29d]">
+                <div className="text-[0.62rem] uppercase tracking-[0.18em] text-gold">
                   {activeTestimonial.sampleLabel ?? "ILLUSTRATIVE CLIENT WORDS"}
                 </div>
-                <div className="text-[0.68rem] uppercase tracking-[0.18em] text-[#d9c29d]">{activeTestimonial.clientName}</div>
-                <div className="font-heading text-[1.45rem] leading-[1.05] tracking-[-0.04em] text-[#f3ebdf] italic md:text-[1.8rem]">
+                <div className="text-[0.68rem] uppercase tracking-[0.18em] text-gold">{activeTestimonial.clientName}</div>
+                <div className="font-heading text-[1.45rem] leading-[1.05] tracking-[-0.04em] text-ivory italic md:text-[1.8rem]">
                   {activeTestimonial.projectName}
                 </div>
               </motion.div>
@@ -121,7 +121,7 @@ export function TestimonialsSection() {
                 initial={reduceMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: reduceMotion ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }}
-                className="text-[0.65rem] uppercase tracking-[0.18em] text-[#f3ebdf]"
+                className="text-[0.65rem] uppercase tracking-[0.18em] text-ivory"
               >
                 {String(activeIndex + 1).padStart(2, "0")} / {String(totalSlides).padStart(2, "0")}
               </motion.span>

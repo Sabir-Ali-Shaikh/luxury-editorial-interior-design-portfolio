@@ -43,7 +43,7 @@ function ProjectCard({ project, index, featured }: { project: PortfolioProject; 
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: reducedMotion ? 0 : 0.9, delay: reducedMotion ? 0 : index * 0.08, ease: [0.22, 1, 0.36, 1] }}
       className={cn(
-        "group relative overflow-hidden bg-[#0d1a17]",
+        "group relative overflow-hidden bg-charcoal",
         featured ? "lg:row-span-2" : "",
       )}
     >
@@ -60,23 +60,23 @@ function ProjectCard({ project, index, featured }: { project: PortfolioProject; 
         />
       </motion.div>
 
-      <div className="absolute inset-0 bg-gradient-to-t from-[#07140f]/80 via-transparent to-[#07140f]/10" />
+      <div className="absolute inset-0 bg-linear-to-t from-charcoal via-charcoal/70 via-60% to-transparent md:max-lg:to-charcoal/50" />
 
       <div className="relative flex h-full min-h-[16rem] flex-col justify-end p-5 sm:p-6 lg:p-7">
         <div className="translate-y-1 transition-transform duration-300 group-hover:-translate-y-1">
           <h3 className={cn("font-heading leading-[0.9] tracking-[-0.05em] text-ivory", featured ? "text-[2.2rem] md:text-[2.8rem]" : "text-[1.7rem] md:text-[2.1rem]")}>
             {project.title}
           </h3>
-          <p className="mt-3 text-[0.58rem] uppercase tracking-[0.18em] text-ivory/75">
+          <p className="mt-3 text-[0.58rem] uppercase tracking-[0.18em] text-white">
             {project.category} · {project.location} · {project.year}
           </p>
           <button
             type="button"
-            className="mt-4 inline-flex items-center gap-3 text-left text-[0.6rem] uppercase tracking-[0.18em] text-[#d9c29d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d9c29d]"
+            className="mt-4 inline-flex items-center gap-3 text-left text-[0.6rem] uppercase tracking-[0.18em] text-white"
             aria-label={`Preview ${project.title}`}
           >
             <span>View project</span>
-            <ArrowRight size={12} className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+            <ArrowRight size={12} className="text-gold transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -102,7 +102,7 @@ export function SelectedWorksSection() {
   const executedCategory = filteredProjects.length === 0 ? "All" : activeCategory;
 
   return (
-    <section ref={sectionRef} id="portfolio" className="scroll-mt-[6rem] relative overflow-hidden bg-[#08281e] text-ivory">
+    <section ref={sectionRef} id="portfolio" className="scroll-mt-[6rem] relative overflow-hidden bg-charcoal text-ivory">
       <div className="mx-auto max-w-[var(--container-max)] px-[var(--gutter)] py-14 md:py-16 lg:py-20">
         <motion.div
           className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between"
@@ -114,7 +114,7 @@ export function SelectedWorksSection() {
         >
           <div className="flex items-center gap-3">
             <span className="text-[0.7rem] uppercase tracking-[0.24em] text-ivory">Selected Works</span>
-            <span className="h-px w-20 bg-[#d9c29d]/60" aria-hidden="true" />
+            <span className="h-px w-20 bg-gold/60" aria-hidden="true" />
           </div>
 
           <div className="flex flex-wrap items-center gap-4 md:justify-end">
@@ -125,15 +125,15 @@ export function SelectedWorksSection() {
                 aria-pressed={activeCategory === category}
                 onClick={() => setActiveCategory(category)}
                 className={cn(
-                  "relative pb-1 text-[0.62rem] uppercase tracking-[0.18em] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d9c29d]",
-                  activeCategory === category ? "text-[#d9c29d]" : "text-ivory/75 hover:text-ivory",
+                  "relative pb-1 text-[0.62rem] uppercase tracking-[0.18em] transition-colors duration-300",
+                  activeCategory === category ? "text-gold" : "text-ivory/75 hover:text-ivory",
                 )}
               >
                 {category}
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "absolute inset-x-0 -bottom-1 h-px bg-[#d9c29d] transition-transform duration-300",
+                    "absolute inset-x-0 -bottom-1 h-px bg-gold transition-transform duration-300",
                     activeCategory === category ? "scale-x-100" : "scale-x-0",
                   )}
                 />
@@ -174,10 +174,10 @@ export function SelectedWorksSection() {
               initial={reduceMotion ? false : { opacity: 0, y: 12 }}
               animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
               exit={reduceMotion ? undefined : { opacity: 0, y: 8 }}
-              className="rounded-none border border-white/10 bg-[#0d1a17] p-10 text-center"
+              className="border border-gold/50 bg-white p-10 text-center text-charcoal"
             >
-              <p className="font-heading text-[2rem] text-ivory">New spaces are taking shape.</p>
-              <p className="mt-3 text-sm uppercase tracking-[0.18em] text-ivory/75">More projects in this category are coming soon.</p>
+              <p className="font-heading text-[2rem] text-charcoal">New spaces are taking shape.</p>
+              <p className="mt-3 text-sm uppercase tracking-[0.18em] text-charcoal/80">More projects in this category are coming soon.</p>
             </motion.div>
           )}
         </AnimatePresence>
@@ -191,10 +191,10 @@ export function SelectedWorksSection() {
         >
           <a
             href="#portfolio"
-            className="group inline-flex items-center gap-3 border border-[#d9c29d] bg-[#d9c29d] px-5 py-3 text-[0.62rem] font-medium uppercase tracking-[0.18em] text-[#07140f] transition-colors duration-300 hover:bg-[#e4d4ad] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d9c29d]"
+            className="group inline-flex items-center gap-3 border border-gold bg-gold px-5 py-3 text-[0.62rem] font-medium uppercase tracking-[0.18em] text-charcoal transition-colors duration-300 hover:bg-ivory"
           >
             <span>Explore All Projects</span>
-            <ArrowRight size={12} className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+            <ArrowRight size={12} className="text-gold transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
           </a>
         </motion.div>
       </div>

@@ -69,7 +69,7 @@ export function MobileNavigation({ isOpen, onClose }: MobileNavigationProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: reduceMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-[60] bg-[#08281e] px-[var(--gutter)] py-5"
+          className="fixed inset-0 z-[60] bg-charcoal px-[var(--gutter)] py-5"
           aria-modal="true"
           role="dialog"
         >
@@ -87,7 +87,7 @@ export function MobileNavigation({ isOpen, onClose }: MobileNavigationProps) {
                 type="button"
                 aria-label="Close navigation menu"
                 onClick={onClose}
-                className="inline-flex h-10 w-10 items-center justify-center border border-white/25 bg-transparent text-ivory transition-colors duration-300 hover:border-[#d9c29d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ivory"
+                className="inline-flex h-10 w-10 items-center justify-center border border-white/25 bg-transparent text-ivory transition-colors duration-300 hover:border-gold"
               >
                 <X size={18} aria-hidden="true" />
               </button>
@@ -104,7 +104,7 @@ export function MobileNavigation({ isOpen, onClose }: MobileNavigationProps) {
                     initial={{ opacity: 0, y: 24 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.55, delay: reduceMotion ? 0 : index * 0.07, ease: [0.22, 1, 0.36, 1] }}
-                    className="group block font-heading text-[clamp(2.4rem,9vw,4rem)] leading-none tracking-[-0.05em] text-ivory transition-colors duration-300 hover:text-[#f3ebdf]"
+                    className="group block font-heading text-[clamp(2.4rem,9vw,4rem)] leading-none tracking-[-0.05em] text-ivory transition-colors duration-300 hover:text-gold"
                     aria-current={item.active ? "page" : undefined}
                   >
                     {item.label}
@@ -118,7 +118,7 @@ export function MobileNavigation({ isOpen, onClose }: MobileNavigationProps) {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: reduceMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
-                className="mt-10 inline-flex w-fit items-center gap-2 border border-[#d9c29d] bg-[#d9c29d] px-5 py-3 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-[#110d0a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ivory"
+                className="mt-10 inline-flex w-fit items-center gap-2 border border-gold bg-gold px-5 py-3 text-[0.62rem] font-medium uppercase tracking-[0.2em] text-charcoal"
               >
                 <span>Start a Project</span>
                 <ArrowRight size={12} aria-hidden="true" />

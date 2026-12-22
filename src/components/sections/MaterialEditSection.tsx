@@ -16,7 +16,7 @@ export function MaterialEditSection() {
   const introOpacity = useTransform(scrollYProgress, [0, 0.2, 1], [0.8, 1, 1]);
 
   return (
-    <section ref={sectionRef} id="materials" aria-labelledby="materials-title" className="scroll-mt-[6rem] bg-[#f3ebdf] text-[#100e0c]">
+    <section ref={sectionRef} id="materials" aria-labelledby="materials-title" className="scroll-mt-[6rem] bg-ivory text-charcoal">
       <div className="mx-auto max-w-[var(--container-max)] px-[var(--gutter)] py-10 md:py-12 lg:py-14">
         <div className="grid gap-4 md:gap-5 lg:grid-cols-[0.9fr_2.1fr] lg:items-center lg:gap-6 xl:gap-7">
           <motion.div
@@ -33,12 +33,12 @@ export function MaterialEditSection() {
               viewport={{ once: true, amount: 0.45 }}
               transition={{ duration: reducedMotion ? 0 : 0.55, ease: [0.22, 1, 0.36, 1], delay: reducedMotion ? 0 : 0.06 }}
             >
-              <span className="text-[0.7rem] font-medium uppercase tracking-[0.22em] text-[#100e0c]">THE MATERIAL EDIT</span>
+              <span className="text-[0.7rem] font-medium uppercase tracking-[0.22em] text-charcoal">THE MATERIAL EDIT</span>
             </motion.div>
 
             <motion.h2
               id="materials-title"
-              className="max-w-[8.5ch] font-heading text-[clamp(2.8rem,3.7vw,4.1rem)] leading-[0.92] tracking-[-0.05em] text-[#100e0c]"
+              className="max-w-[8.5ch] font-heading text-[clamp(2.8rem,3.7vw,4.1rem)] leading-[0.92] tracking-[-0.05em] text-charcoal"
               initial={reducedMotion ? false : { opacity: 0, y: "105%" }}
               whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.35 }}
@@ -49,7 +49,7 @@ export function MaterialEditSection() {
             </motion.h2>
 
             <motion.p
-              className="mt-5 max-w-[20rem] text-[0.82rem] leading-[1.6] text-[#2e2c2a] md:text-[0.9rem]"
+              className="mt-5 max-w-[20rem] text-[0.82rem] leading-[1.6] text-charcoal/85 md:text-[0.9rem]"
               initial={reducedMotion ? false : { opacity: 0, y: 16 }}
               whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.35 }}

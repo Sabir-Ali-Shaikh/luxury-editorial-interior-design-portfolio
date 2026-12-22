@@ -12,21 +12,6 @@ type HeroBackgroundProps = {
 export function HeroBackground({ project, imageScale, imageY, reducedMotion }: HeroBackgroundProps) {
   return (
     <div className="absolute inset-0 overflow-hidden">
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(90deg, rgba(9, 8, 7, 0.78) 0%, rgba(9, 8, 7, 0.38) 28%, rgba(9, 8, 7, 0.16) 55%, rgba(9, 8, 7, 0.38) 100%)",
-        }}
-      />
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(0deg, rgba(16, 14, 12, 0.72) 0%, rgba(16, 14, 12, 0) 38%, rgba(16, 14, 12, 0.08) 100%)",
-        }}
-      />
-
       <motion.div
         className="absolute inset-0"
         initial={{ scale: 1.06, opacity: 0.75 }}

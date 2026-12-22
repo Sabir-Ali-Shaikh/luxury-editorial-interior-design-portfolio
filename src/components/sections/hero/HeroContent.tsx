@@ -13,10 +13,10 @@ export function HeroContent({ project, reducedMotion, contentY, contentOpacity }
   return (
     <motion.div
       className="relative z-10 max-w-[32rem] pb-6 pt-12 md:pb-8 md:pt-16"
-      style={reducedMotion ? undefined : { y: contentY, opacity: contentOpacity }}
+      style={reducedMotion ? undefined : { y: contentY }}
     >
       <motion.p
-        className="text-[0.68rem] uppercase tracking-[0.36em] text-ivory/75"
+        className="text-[0.68rem] uppercase tracking-[0.36em] text-ivory"
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.22 }}
@@ -24,7 +24,7 @@ export function HeroContent({ project, reducedMotion, contentY, contentOpacity }
         A considered beginning
       </motion.p>
 
-      <h1 id="hero-heading" className="mt-7 space-y-2">
+      <motion.h1 id="hero-heading" className="mt-7 space-y-2" style={reducedMotion ? undefined : { opacity: contentOpacity }}>
         {project.headline.map((line, index) => (
           <motion.div
             key={line}
@@ -42,10 +42,10 @@ export function HeroContent({ project, reducedMotion, contentY, contentOpacity }
             </span>
           </motion.div>
         ))}
-      </h1>
+      </motion.h1>
 
       <motion.p
-        className="mt-8 max-w-[26rem] text-[0.97rem] leading-[1.7] text-ivory/80 md:text-[1.05rem]"
+        className="mt-8 max-w-[26rem] text-[0.97rem] leading-[1.7] text-white md:text-[1.05rem]"
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1], delay: 0.7 }}
@@ -56,7 +56,7 @@ export function HeroContent({ project, reducedMotion, contentY, contentOpacity }
       <div className="mt-9 flex flex-wrap items-center gap-4">
         <motion.a
           href="#portfolio"
-          className="group inline-flex items-center gap-3 border border-ivory/35 bg-[rgba(217,194,157,0.96)] px-5 py-3 text-[0.7rem] font-medium uppercase tracking-[0.22em] text-[#110d0a] transition-colors duration-300 hover:bg-[#e9d6b1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ivory"
+          className="group inline-flex items-center gap-3 border border-gold bg-gold px-5 py-3 text-[0.7rem] font-medium uppercase tracking-[0.22em] text-charcoal transition-colors duration-300 hover:bg-ivory"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.82 }}
@@ -69,7 +69,7 @@ export function HeroContent({ project, reducedMotion, contentY, contentOpacity }
 
         <motion.a
           href="#about"
-          className="inline-flex items-center border border-[#d7c49e] bg-transparent px-5 py-3 text-[0.7rem] font-medium uppercase tracking-[0.22em] text-ivory transition-colors duration-300 hover:bg-[#d7c49e]/10 hover:text-[#f1e5cf] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ivory"
+          className="inline-flex items-center border border-gold bg-charcoal/55 px-5 py-3 text-[0.7rem] font-medium uppercase tracking-[0.22em] text-ivory transition-colors duration-300 hover:bg-charcoal/85 hover:text-white"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.92 }}

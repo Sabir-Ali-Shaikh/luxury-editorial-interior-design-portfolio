@@ -29,7 +29,7 @@ export function MaterialPanel({
         ease: [0.22, 1, 0.36, 1],
         delay: reduceMotion ? 0 : 0.1 + index * 0.06,
       }}
-      className="group relative h-[15rem] min-w-[7.5rem] flex-1 overflow-hidden bg-[#100e0c] md:h-[16rem] lg:h-[13.5rem] xl:h-[15.5rem]"
+      className="group relative h-[15rem] min-w-[7.5rem] flex-1 overflow-hidden bg-charcoal md:h-[16rem] lg:h-[13.5rem] xl:h-[15.5rem]"
       style={reduceMotion ? undefined : { flexGrow: active ? 1.7 : 1, transition: "flex-grow 500ms cubic-bezier(0.22, 1, 0.36, 1)" }}
       onMouseEnter={onHoverStart}
       onMouseLeave={onHoverEnd}
@@ -53,12 +53,12 @@ export function MaterialPanel({
         </div>
       </motion.div>
 
-      <div className="absolute inset-0 bg-gradient-to-t from-[#100e0c]/75 via-[#100e0c]/10 to-transparent" />
+      <div className="absolute inset-0 bg-linear-to-t from-charcoal via-charcoal/75 via-30% to-transparent to-75%" />
 
-      <figcaption className="absolute inset-x-0 bottom-0 p-3 text-[#f3ebdf] md:p-3.5 lg:p-4">
+      <figcaption className="absolute inset-x-0 bottom-0 p-3 text-ivory md:p-3.5 lg:p-4">
         <div className="transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-[-3px]">
-          <div className="text-[0.58rem] uppercase tracking-[0.18em] text-[#f3ebdf]/80">{material.name}</div>
-          <div className="mt-1 font-heading text-[1.15rem] leading-none tracking-[-0.04em] text-[#f3ebdf] md:text-[1.3rem] lg:text-[1.5rem]">
+          <div className="text-[0.58rem] uppercase tracking-[0.18em] text-white">{material.name}</div>
+          <div className="mt-1 font-heading text-[1.15rem] leading-none tracking-[-0.04em] text-ivory md:text-[1.3rem] lg:text-[1.5rem]">
             {material.variant}
           </div>
         </div>

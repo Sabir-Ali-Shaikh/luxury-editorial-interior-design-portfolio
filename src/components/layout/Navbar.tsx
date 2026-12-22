@@ -31,9 +31,9 @@ export function Navbar() {
         className={cn(
           "fixed inset-x-0 top-0 z-50 transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]",
           shouldHideNavbar ? "-translate-y-full" : "translate-y-0",
-          !isMobileMenuOpen && (isCompact ? "bg-[rgba(8,40,30,0.9)] backdrop-blur-md shadow-[0_1px_0_rgba(255,255,255,0.07)]" : "bg-transparent"),
+          !isMobileMenuOpen && (isCompact ? "bg-charcoal/95 backdrop-blur-md" : "bg-transparent"),
           isCompact && !isMobileMenuOpen && "border-b border-white/10",
-          isMobileMenuOpen && "bg-[#08281e]",
+          isMobileMenuOpen && "bg-charcoal",
         )}
       >
         <div className="mx-auto max-w-[var(--container-max)] px-[var(--gutter)]">
@@ -55,7 +55,7 @@ export function Navbar() {
               aria-expanded={isMobileMenuOpen}
               aria-controls="mobile-navigation-panel"
               onClick={() => setIsMobileMenuOpen((open) => !open)}
-              className="inline-flex h-11 w-11 items-center justify-center border border-white/20 bg-transparent text-ivory transition-colors duration-300 hover:border-[#d9c29d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ivory lg:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center border border-white/20 bg-transparent text-ivory transition-colors duration-300 hover:border-gold lg:hidden"
             >
               <span className="relative flex h-4 w-5 flex-col justify-between" aria-hidden="true">
                 <span className={cn("block h-px w-full bg-current transition-transform duration-300", isMobileMenuOpen && "translate-y-[7px] rotate-45")} />

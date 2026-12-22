@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import { useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { useRef, useState } from "react";
 import { heroProjects } from "@/data/heroProjects";
 import { HeroBackground } from "@/components/sections/hero/HeroBackground";
@@ -41,7 +41,7 @@ export function HeroSection() {
     <section
       ref={heroRef}
       id="home"
-      className="scroll-mt-[6rem] relative isolate min-h-[88svh] overflow-hidden bg-[#120e0c] text-ivory"
+      className="scroll-mt-[6rem] relative isolate min-h-[88svh] overflow-hidden bg-charcoal text-ivory"
       aria-labelledby="hero-heading"
     >
       <HeroBackground
@@ -51,13 +51,7 @@ export function HeroSection() {
         reducedMotion={reducedMotion}
       />
 
-      <motion.div
-        className="absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(circle at 20% 15%, rgba(147, 96, 53, 0.24), transparent 32%), linear-gradient(90deg, rgba(19, 14, 12, 0.62) 0%, rgba(19, 14, 12, 0.18) 30%, rgba(19, 14, 12, 0.12) 56%, rgba(19, 14, 12, 0.26) 100%)",
-        }}
-      />
+      <div aria-hidden="true" className="hero-shade pointer-events-none absolute inset-0" />
 
       <div className="relative z-10 mx-auto flex min-h-[88svh] w-full max-w-[var(--container-max)] items-end px-[var(--gutter)] pb-8 pt-10 md:pb-10 lg:pb-12">
         <div className="w-full">

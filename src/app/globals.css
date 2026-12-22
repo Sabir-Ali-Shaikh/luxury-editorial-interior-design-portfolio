@@ -1,11 +1,9 @@
 @import "tailwindcss";
 @theme {
-  --color-burgundy: #440d1b;
-  --color-forest: #08281e;
-  --color-midnight: #101a21;
-  --color-ivory: #f3ebdf;
-  --color-gold: #d9c29d;
-  --color-ink: #100e0c;
+  --color-charcoal: #20252B;
+  --color-gold: #C5A572;
+  --color-ivory: #F7F5F0;
+  --color-white: #FFFFFF;
   --text-display: clamp(3.5rem, 10vw, 9rem);
   --breakpoint-md: 48rem;
   --breakpoint-lg: 64rem;
@@ -13,13 +11,36 @@
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }
 @theme inline { --font-sans: var(--font-body); --font-heading: var(--font-editorial); }
-:root { --container-max: 90rem; --gutter: clamp(1.25rem, 5vw, 6rem); --section-space: clamp(4rem, 8vw, 9rem); --border-subtle: 1px solid rgb(16 14 12 / 20%); --duration-fast: 180ms; --duration-reveal: 700ms; }
-body { background: var(--color-ivory); color: var(--color-ink); font-family: var(--font-body), sans-serif; -webkit-font-smoothing: antialiased; }
-::selection { background: var(--color-burgundy); color: var(--color-ivory); }
-:focus-visible { outline: 2px solid var(--color-burgundy); outline-offset: 5px; }
+:root { --container-max: 90rem; --gutter: clamp(1.25rem, 5vw, 6rem); --section-space: clamp(4rem, 8vw, 9rem); --border-subtle: 1px solid color-mix(in srgb, var(--color-charcoal) 20%, transparent); --duration-fast: 180ms; --duration-reveal: 700ms; }
+body { background: var(--color-ivory); color: var(--color-charcoal); font-family: var(--font-body), sans-serif; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--color-gold); color: var(--color-charcoal); }
+/* The two-tone focus indicator stays visible on pale surfaces and photos. */
+:focus-visible {
+  outline: 2px solid var(--color-charcoal);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--color-white);
+}
 .page-shell { width: 100%; max-width: var(--container-max); margin-inline: auto; padding-inline: var(--gutter); }
-.skip-link { position: fixed; top: 1rem; left: 1rem; transform: translateY(-200%); z-index: 100; padding: 1rem; background: var(--color-ivory); }
+.skip-link { position: fixed; top: 1rem; left: 1rem; transform: translateY(-200%); z-index: 100; padding: 1rem; background: var(--color-white); color: var(--color-charcoal); }
 .skip-link:focus { transform: translateY(0); }
 .split-visual { display: block; }
 .split-visual .line { overflow: clip; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
+
+/* Keep the image colours intact. Apply the scrim above the moving photograph. */
+.hero-shade {
+  background:
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-charcoal) 84%, transparent), transparent 26%),
+    linear-gradient(to top, color-mix(in srgb, var(--color-charcoal) 92%, transparent), transparent 34%),
+    linear-gradient(to right, color-mix(in srgb, var(--color-charcoal) 85%, transparent),
+      color-mix(in srgb, var(--color-charcoal) 68%, transparent) max(36%, 26rem),
+      color-mix(in srgb, var(--color-charcoal) 12%, transparent) max(75%, 46rem));
+}
+@media (width < 48rem) {
+  .hero-shade {
+    background:
+      linear-gradient(to bottom, color-mix(in srgb, var(--color-charcoal) 82%, transparent),
+        color-mix(in srgb, var(--color-charcoal) 65%, transparent) 38%,
+        color-mix(in srgb, var(--color-charcoal) 86%, transparent));
+  }
+}

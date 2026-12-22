@@ -3,6 +3,7 @@
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useRef, useState } from "react";
+import { isPagesPreview } from "@/lib/pages";
 
 export function ContactSection() {
   const reducedMotion = useReducedMotion() ?? false;
@@ -65,7 +66,7 @@ export function ContactSection() {
               </span>
             </a>
             <p className="mt-4 max-w-[18rem] text-[0.68rem] uppercase tracking-[0.18em] text-gold">
-              Inquiry form prepared for live configuration
+              {isPagesPreview ? "Design preview" : "Inquiry form prepared for live configuration"}
             </p>
           </motion.div>
         </div>
@@ -82,7 +83,9 @@ export function ContactSection() {
             <div className="max-w-[24rem]">
               <div className="mb-3 text-[0.68rem] font-medium uppercase tracking-[0.22em] text-gold">PROJECT INQUIRY</div>
               <p className="text-[0.86rem] leading-[1.8] text-ivory/75">
-                Contact details and the live submission endpoint are intentionally left pending until the studio confirms the final inquiry channel.
+                {isPagesPreview
+                  ? "This form is for review only. It does not send or save your details."
+                  : "Contact details and the live submission endpoint are intentionally left pending until the studio confirms the final inquiry channel."}
               </p>
             </div>
 
@@ -137,7 +140,7 @@ export function ContactSection() {
               <div className="md:col-span-2 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
                 <button
                   type="button"
-                  onClick={() => setNotice("Inquiry form ready for live configuration once the final contact destination is approved.")}
+                  onClick={() => setNotice(isPagesPreview ? "Preview only. No message was sent." : "Inquiry form ready for live configuration once the final contact destination is approved.")}
                   className="group inline-flex items-center gap-2 border border-gold bg-transparent px-5 py-3 text-[0.62rem] font-medium uppercase tracking-[0.18em] text-ivory transition-colors duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-gold hover:text-charcoal"
                 >
                   <span>Prepare inquiry</span>

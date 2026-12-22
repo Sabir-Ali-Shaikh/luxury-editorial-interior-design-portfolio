@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { assetPath, isPagesPreview } from "@/lib/pages";
 import { ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { journalEntries } from "@/data/journalEntries";
@@ -44,7 +45,7 @@ export function JournalSection() {
               <div className="flex items-stretch gap-3 md:gap-4">
                 <div className="relative h-[7.2rem] w-[7.25rem] shrink-0 overflow-hidden sm:h-[8rem] sm:w-[8.5rem] lg:h-[7.8rem] lg:w-[7.75rem] xl:h-[8.5rem] xl:w-[8.9rem]">
                   <Image
-                    src={entry.image}
+                    src={assetPath(entry.image)}
                     alt={entry.alt}
                     fill
                     sizes="(max-width: 767px) 100vw, (max-width: 1023px) 40vw, 180px"
@@ -62,16 +63,18 @@ export function JournalSection() {
                     </h3>
                   </div>
 
-                  <a
-                    href={entry.href}
-                    className="mt-4 inline-flex items-center gap-2 self-start text-[0.58rem] font-medium uppercase tracking-[0.2em] text-charcoal transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:underline underline-offset-4 decoration-gold"
-                    aria-label={`Read article: ${entry.title}`}
-                  >
-                    <span>Read note</span>
-                    <span className="inline-flex h-6 w-6 items-center justify-center border border-charcoal/25 transition-colors duration-300 group-hover:border-gold group-hover:bg-gold">
-                      <ArrowUpRight size={12} aria-hidden="true" />
-                    </span>
-                  </a>
+                  {!isPagesPreview && (
+                    <a
+                      href={entry.href}
+                      className="mt-4 inline-flex items-center gap-2 self-start text-[0.58rem] font-medium uppercase tracking-[0.2em] text-charcoal transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:underline underline-offset-4 decoration-gold"
+                      aria-label={`Read article: ${entry.title}`}
+                    >
+                      <span>Read note</span>
+                      <span className="inline-flex h-6 w-6 items-center justify-center border border-charcoal/25 transition-colors duration-300 group-hover:border-gold group-hover:bg-gold">
+                        <ArrowUpRight size={12} aria-hidden="true" />
+                      </span>
+                    </a>
+                  )}
                 </div>
               </div>
             </motion.article>

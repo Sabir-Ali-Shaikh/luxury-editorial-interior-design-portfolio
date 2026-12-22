@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
+import { assetPath } from "@/lib/pages";
 import { type Material } from "@/data/materials";
 
 export function MaterialPanel({
@@ -43,7 +44,7 @@ export function MaterialPanel({
       >
         <div className="relative h-full w-full overflow-hidden">
           <Image
-            src={material.image}
+            src={assetPath(material.image)}
             alt={material.alt}
             fill
             sizes="(max-width: 767px) 50vw, (max-width: 1279px) 25vw, 12vw"

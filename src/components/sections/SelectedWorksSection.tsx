@@ -3,6 +3,7 @@
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
+import { assetPath, isPagesPreview } from "@/lib/pages";
 import { useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { portfolioCategories, portfolioProjects, type PortfolioCategory, type PortfolioProject } from "@/data/portfolioProjects";
@@ -43,7 +44,7 @@ function ProjectCard({ project, index, featured }: { project: PortfolioProject; 
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: reducedMotion ? 0 : 0.9, delay: reducedMotion ? 0 : index * 0.08, ease: [0.22, 1, 0.36, 1] }}
       className={cn(
-        "group relative overflow-hidden bg-charcoal",
+        "group relative h-full overflow-hidden bg-charcoal",
         featured ? "lg:row-span-2" : "",
       )}
     >
@@ -52,7 +53,7 @@ function ProjectCard({ project, index, featured }: { project: PortfolioProject; 
         style={reducedMotion ? undefined : { y, scale: revealScale, opacity: revealOpacity }}
       >
         <Image
-          src={project.image}
+          src={assetPath(project.image)}
           alt={project.imageAlt}
           fill
           sizes={featured ? "(max-width: 767px) 100vw, (max-width: 1439px) 55vw, 30vw" : "(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 24vw"}
@@ -70,14 +71,27 @@ function ProjectCard({ project, index, featured }: { project: PortfolioProject; 
           <p className="mt-3 text-[0.58rem] uppercase tracking-[0.18em] text-white">
             {project.category} · {project.location} · {project.year}
           </p>
-          <button
-            type="button"
-            className="mt-4 inline-flex items-center gap-3 text-left text-[0.6rem] uppercase tracking-[0.18em] text-white"
-            aria-label={`Preview ${project.title}`}
-          >
-            <span>View project</span>
-            <ArrowRight size={12} className="text-gold transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
-          </button>
+          {isPagesPreview ? (
+            <a
+              href={assetPath(project.image)}
+              target="_blank"
+              rel="noopener"
+              className="mt-4 inline-flex items-center gap-3 text-left text-[0.6rem] uppercase tracking-[0.18em] text-white"
+              aria-label={`View image of ${project.title} in a new tab`}
+            >
+              View image
+              <ArrowRight size={12} className="text-gold transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+            </a>
+          ) : (
+            <button
+              type="button"
+              className="mt-4 inline-flex items-center gap-3 text-left text-[0.6rem] uppercase tracking-[0.18em] text-white"
+              aria-label={`Preview ${project.title}`}
+            >
+              <span>View project</span>
+              <ArrowRight size={12} className="text-gold transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+            </button>
+          )}
         </div>
       </div>
     </motion.div>
@@ -191,6 +205,7 @@ export function SelectedWorksSection() {
         >
           <a
             href="#portfolio"
+            onClick={() => setActiveCategory("All")}
             className="group inline-flex items-center gap-3 border border-gold bg-gold px-5 py-3 text-[0.62rem] font-medium uppercase tracking-[0.18em] text-charcoal transition-colors duration-300 hover:bg-ivory"
           >
             <span>Explore All Projects</span>

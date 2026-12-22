@@ -3,6 +3,7 @@
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
+import { assetPath } from "@/lib/pages";
 import { useRef } from "react";
 
 const philosophyText = ["Design is more", "than a space.", "It is a feeling."] as const;
@@ -23,6 +24,7 @@ export function PhilosophySection() {
   });
 
   const imageReveal = useTransform(smoothProgress, [0, 0.45, 1], [0, 1, 1]);
+  const imageClip = useTransform(imageReveal, [0, 1], ["inset(0% 100% 0% 0%)", "inset(0% 0% 0% 0%)"]);
   const imageY = useTransform(smoothProgress, [0, 1], [18, -24]);
   const imageScale = useTransform(smoothProgress, [0, 1], [1.08, 1]);
 
@@ -38,7 +40,7 @@ export function PhilosophySection() {
           <div className="relative h-[22rem] overflow-hidden md:h-[26rem] lg:h-[19rem] xl:h-[22rem]">
             <motion.div
               className="absolute inset-0"
-              style={reducedMotion ? undefined : { clipPath: "inset(0 100% 0 0 round 0px)" }}
+              style={reducedMotion ? undefined : { clipPath: imageClip }}
             >
               <motion.div
                 className="absolute inset-0"
@@ -53,7 +55,7 @@ export function PhilosophySection() {
                 }
               >
                 <Image
-                  src="/images/philosophy/philosophy-still-life.jpg"
+                  src={assetPath("/images/philosophy/philosophy-still-life.jpg")}
                   alt="Still-life composition featuring a ceramic vase with dark branches against a warm limestone wall."
                   fill
                   sizes="(max-width: 767px) 100vw, (max-width: 1199px) 33vw, 28vw"

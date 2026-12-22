@@ -3,6 +3,7 @@
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
+import { assetPath, isPagesPreview } from "@/lib/pages";
 import { useRef } from "react";
 
 const principles = [
@@ -41,7 +42,7 @@ export function AboutDesignerSection() {
               style={reducedMotion ? undefined : { y: imageY, scale: imageScale }}
             >
               <Image
-                src="/images/about/designer-portrait.jpg"
+                src={assetPath("/images/about/designer-portrait.jpg")}
                 alt="Temporary editorial portrait for the ATELIER designer profile placeholder."
                 fill
                 sizes="(max-width: 767px) 100vw, (max-width: 1199px) 46vw, 32vw"
@@ -128,17 +129,19 @@ export function AboutDesignerSection() {
                 Atelier
               </motion.p>
 
-              <motion.button
-                type="button"
-                className="group inline-flex items-center gap-3 border border-charcoal bg-transparent px-5 py-2.5 text-[0.64rem] uppercase tracking-[0.18em] text-charcoal transition-colors duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-charcoal hover:text-ivory"
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.4 }}
-                transition={{ duration: reducedMotion ? 0 : 0.65, delay: reducedMotion ? 0 : 0.85, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <span>Meet the designer</span>
-                <ArrowRight size={13} className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
-              </motion.button>
+              {!isPagesPreview && (
+                <motion.button
+                  type="button"
+                  className="group inline-flex items-center gap-3 border border-charcoal bg-transparent px-5 py-2.5 text-[0.64rem] uppercase tracking-[0.18em] text-charcoal transition-colors duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-charcoal hover:text-ivory"
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.4 }}
+                  transition={{ duration: reducedMotion ? 0 : 0.65, delay: reducedMotion ? 0 : 0.85, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <span>Meet the designer</span>
+                  <ArrowRight size={13} className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+                </motion.button>
+              )}
             </div>
           </div>
         </div>

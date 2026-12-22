@@ -1,5 +1,6 @@
 import { AnimatePresence, motion, type MotionValue } from "motion/react";
 import Image from "next/image";
+import { assetPath } from "@/lib/pages";
 import type { HeroProject } from "@/data/heroProjects";
 
 type HeroBackgroundProps = {
@@ -32,7 +33,7 @@ export function HeroBackground({ project, imageScale, imageY, reducedMotion }: H
               style={reducedMotion ? undefined : { scale: imageScale, y: imageY }}
             >
               <Image
-                src={project.image}
+                src={assetPath(project.image)}
                 alt={project.imageAlt}
                 fill
                 priority

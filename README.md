@@ -1,5 +1,16 @@
-# ATELIER — Phase 0
-A local Next.js App Router foundation only. No navbar, hero, portfolio, or other final sections have been implemented. No reference PNG was supplied; the palette and fonts follow the written brief.
+# ATELIER Interior Design
+
+The source on `main` runs as a Next.js application. The separate `gh-pages` branch contains the static site for client review.
+
+## GitHub Pages preview
+
+[Open the preview](https://sabir-ali-shaikh.github.io/luxury-editorial-interior-design-portfolio/)
+
+Run `npm ci` and `npm run build:pages` from the repository root with Node 22.13+ or 24. Publish the contents of `out/` to the root of `gh-pages`, including `.nojekyll` and `_next/`. Select that branch and `/(root)` in Settings → Pages. A source commit alone does not replace the published preview.
+
+The export uses the repository subdirectory for images, scripts and fonts. The optional `GITHUB_REPOSITORY` environment variable accepts `owner/repository` for a fork. The standard `npm run dev` and `npm run build` commands keep the usual site root and Next.js image optimization.
+
+This preview is public. Search engines receive a noindex request. Project cards open full-size photographs, the Journal shows previews, and the inquiry form does not store or send messages. Photos, testimonials and studio contact information still need final approval.
 
 ## Open and run
 Open atelier-interiors.code-workspace in VS Code. In its terminal:

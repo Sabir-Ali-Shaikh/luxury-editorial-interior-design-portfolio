@@ -11,13 +11,13 @@ export function MaterialGallery() {
 
   return (
     <motion.div
-      className="overflow-x-auto pb-2 md:overflow-visible"
+      className="overflow-x-auto pb-2"
       initial={reduceMotion ? false : { opacity: 0, y: 18 }}
       whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: reduceMotion ? 0 : 0.7, ease: [0.22, 1, 0.36, 1], delay: reduceMotion ? 0 : 0.25 }}
     >
-      <div className="flex min-w-[42rem] gap-[3px] md:min-w-0 md:gap-[4px] lg:min-w-0">
+      <div className="flex min-w-[62rem] gap-[3px] md:gap-[4px]">
         {materials.map((material, index) => (
           <MaterialPanel
             key={material.id}
